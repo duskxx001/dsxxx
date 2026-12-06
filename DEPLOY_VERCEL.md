@@ -4,7 +4,7 @@ This project is an Express + MongoDB app. It is already prepared for Vercel:
 
 - `api/[...path].js` — serverless entry point for every `/api/*` request.
 - `vercel.json` — serves the storefront (`2.html`) at `/`.
-- `lib/app.js` — exports the Express app and reuses one MongoDB connection.
+- `server.js` — exports the Express app and reuses one MongoDB connection.
 
 ## 1. Push the code to GitHub
 
