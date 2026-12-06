@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JoyStickLovers — Discreet intimate goods, paid in crypto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf3ef;--ink:#2b1427;--muted:#7a6471;--surface:#fff;--line:#ead9d6;--accent:#b3265e;--accent-ink:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e0f1c;--ink:#f6e9ee;--muted:#b79fae;--surface:#2b1727;--line:#43283d;--accent:#ff7ba9;--accent-ink:#2b1427;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e0f1c;--ink:#f6e9ee;--muted:#b79fae;--surface:#2b1727;--line:#43283d;--accent:#ff7ba9;--accent-ink:#2b1427;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 23px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.logo b{color:var(--accent)}
+.hdr-r{display:flex;align-items:center;gap:18px}
+.nl{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.nl:hover{color:var(--accent)}
+.panier{display:inline-flex;align-items:center;gap:8px}
+.badge{background:var(--accent);color:var(--accent-ink);border-radius:999px;min-width:22px;padding:0 6px;font-size:13px;text-align:center}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:40px}
+.about-art{display:grid;place-items:center}
+.ship-banner{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 28px}
+.ship-banner p{margin:0 0 14px;color:var(--muted);max-width:60ch}
+.promo{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center;padding:32px;border-radius:24px;background:linear-gradient(135deg,#8f1d52,#3d1245);color:#fff;margin-bottom:8px}
+.promo h3{font-size:clamp(30px,5vw,46px);margin-bottom:10px}
+.promo p{margin:0;color:rgba(255,255,255,.85);max-width:48ch}
+.promo .note{color:rgba(255,255,255,.75)}
+.promo .btn{background:#fff;color:#3d1245}
+.promo-flag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.promo-price{display:flex;align-items:baseline;gap:10px;margin:16px 0 18px}
+.promo-price .big{font:800 40px "Bricolage Grotesque",sans-serif}
+.promo-art{display:grid;place-items:center}
+.donate{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 28px;margin-bottom:40px}
+.donate p{margin:0 0 6px;color:var(--muted);max-width:62ch}
+.donate .addr{margin-bottom:12px}
+.regions{display:flex;flex-wrap:wrap;gap:8px}
+.regions span{padding:7px 14px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.about p{margin:0 0 12px;color:var(--muted)}
+.about ul{margin:0;padding-left:20px}
+@media (max-width:900px){.nl{display:none}.logo{font-size:19px}}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:11px 20px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:46ch;color:var(--muted);font-size:18px;margin:18px 0 26px}
+.moon{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 70% 35%,var(--bg) 0 38%,transparent 39%),linear-gradient(160deg,var(--accent),#5b1a52);max-width:340px;justify-self:center;width:100%}
+.promises{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0;border-block:1px solid var(--line);color:var(--muted);font-size:15px}
+.promises b{color:var(--ink)}
+h2{font-size:34px;margin:48px 0 20px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:210px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--surface)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art img.contain{object-fit:contain;padding:10px;background:#fff}
+.art i{display:block;background:rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.opt-wrap{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.opt-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:2px}
+.sw{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);padding:0;background:transparent;transition:transform .12s,border-color .12s}
+.sw[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.15);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent)}
+.cm-pill{padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px;font-weight:600;line-height:1.4}
+.cm-pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.filters-bar{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filter-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);min-width:74px}
+.fchip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:13px}
+.fchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fchip .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.22);display:inline-block;flex-shrink:0}
+.m-opts{margin:12px 0 16px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.m-opts .sw{width:26px;height:26px}
+.m-opts .cm-pill{padding:5px 12px;font-size:13px}
+.empty-state{grid-column:1/-1;text-align:center;padding:36px 20px;background:var(--surface);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:600}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-bottom:40px}
+.how p{color:var(--muted);margin:6px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.overlay{position:fixed;inset:0;background:rgba(20,8,18,.6);display:none;z-index:50}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:60;display:none}
+.drawer.open{display:block}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.coins{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.mm-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.mm-box p{margin:0}
+.mm-box .btn{align-self:flex-start}
+.coin{padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:600}
+.coin[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.addr{word-break:break-all;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:13px}
+.total{font:700 22px "Bricolage Grotesque",sans-serif}
+.note{font-size:13px;color:var(--muted)}
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
+.gate div{max-width:420px}
+.gate h1{font-size:44px;margin-bottom:12px}
+.gate .btn{margin:6px}
+.fld{display:block;font-size:14px;font-weight:600;margin:12px 0 0}
+.fld textarea{resize:vertical}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.plink{color:inherit;text-decoration:none}
+.plink:hover{color:var(--accent)}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:20px;z-index:60;display:none}
+.modal.open{display:block}
+.m-art{display:flex;align-items:center;justify-content:center;min-height:240px;max-height:70vh;padding:12px;background:#fff;overflow:hidden}
+.m-art svg{width:190px;height:190px}
+.m-art img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(70vh - 24px);object-fit:contain}
+.m-body{padding:20px}
+.m-body p{color:var(--muted)}
+.m-body ul{padding-left:20px;margin:0 0 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip span{opacity:.6;font-weight:500}
+.cat{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.ph{display:flex;gap:8px;align-items:center;margin-top:4px}
+.ph input{width:auto;flex:1;min-width:0;margin-top:0}
+.dial{min-width:68px;text-align:center;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin:10px 0}
+@media (prefers-color-scheme:dark){.err{color:#ff8a7a}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.about{grid-template-columns:1fr}.promo{grid-template-columns:1fr;padding:24px}.promo-art{justify-self:start}.moon{max-width:180px;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div>
+    <h1 id="gt">Joy<span style="color:var(--accent)">Stick</span>Lovers</h1>
+    <p>This store sells adult products. You must be 18 or older, and the products must be legal where you live, to enter.</p>
+    <button class="btn" id="yes">I’m 18 or older</button>
+    <a class="btn ghost" href="https://www.google.com" style="display:inline-block;text-decoration:none">Leave</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#" aria-label="JoyStickLovers home"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="32" width="38" height="11" rx="5.5" fill="var(--ink)"/><circle cx="37" cy="37.500" r="2" fill="var(--accent)"/><circle cx="29" cy="37.500" r="2" fill="var(--bg)"/><rect x="21.500" y="16" width="5" height="18" rx="2.500" fill="var(--ink)"/><path d="M24 21C16 15 14 11 14 8.500C14 5.500 16.300 4 18.500 4C21 4 23 5.500 24 7.500C25 5.500 27 4 29.500 4C31.700 4 34 5.500 34 8.500C34 11 32 15 24 21Z" fill="var(--accent)"/><circle cx="19.500" cy="8.500" r="1.800" fill="#fff" opacity=".6"/></svg><span>Joy<b>Stick</b>Lovers</span></a>
+    <div class="hdr-r"><a class="nl" href="#offers">Offers</a><a class="nl" href="#shop">Shop</a><a class="nl" href="#shipping">Shipping</a><a class="nl" href="#about">About us</a><a class="nl" href="#donate">Donate</a><button class="btn ghost panier" id="openCart" aria-label="Open panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg>Panier <span class="badge" id="count">0</span></button></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Private by design.</h1>
+      <p>Quality intimate goods shipped to Asia and all around the world in plain packaging. Pay with crypto, no bank or card involved.</p>
+      <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop the collection</button>
+    </div>
+    <div class="moon" role="img" aria-label="Crescent moon illustration"></div>
+  </section>
+
+  <div class="promises">
+    <span><b>Worldwide shipping</b> to all of Asia and beyond</span>
+    <span><b>Plain packaging</b> with no logos or product names</span>
+    <span><b>Crypto only</b> — BTC, ETH, USDT, USDC</span>
+    <span><b>Body-safe</b> silicone and glass</span>
+  </div>
+
+  <h2 id="offers">Exclusive offers</h2>
+  <section class="promo">
+    <div class="promo-main">
+      <span class="promo-flag">Exclusive offer</span>
+      <h3>Mystery kit</h3>
+      <p>Feeling adventurous? Get a surprise selection of products from our collection, picked at random and shipped in plain packaging. You won’t know what’s inside until it arrives.</p>
+      <div class="promo-price"><span class="big">20 USDT</span><span class="note">plus shipping</span></div>
+      <button class="btn" onclick="add(22)">Get my mystery kit</button>
+    </div>
+    <div class="promo-art" aria-hidden="true"><svg width="150" height="150" viewBox="0 0 120 120"><rect x="22" y="46" width="76" height="58" rx="8" fill="#fff"/><rect x="16" y="34" width="88" height="20" rx="6" fill="#fff"/><path d="M60 34v70" stroke="rgba(143,29,82,.35)" stroke-width="8"/><path d="M60 34c-6-20-28-18-26-8s20 8 26 8zM60 34c6-20 28-18 26-8s-20 8-26 8z" fill="none" stroke="#fff" stroke-width="5"/><text x="40" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="rgba(143,29,82,.6)" font-family="Bricolage Grotesque,sans-serif">?</text><text x="80" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="rgba(143,29,82,.6)" font-family="Bricolage Grotesque,sans-serif">?</text></svg></div>
+  </section>
+
+  <h2 id="shop">The collection</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2>How paying with crypto works</h2>
+  <div class="how">
+    <div><h3>Fill your panier</h3><p>Prices are in USD. We convert to your chosen coin at checkout.</p></div>
+    <div><h3>Send the exact amount</h3><p>Copy our wallet address and send from any wallet or exchange.</p></div>
+    <div><h3>We ship after confirmation</h3><p>Orders go out in plain packaging once the network confirms your payment.</p></div>
+  </div>
+
+  <h2 id="shipping">Shipping worldwide</h2>
+  <section class="ship-banner">
+    <p>We ship to Asia and all around the world, always in plain, unbranded packaging. Delivery times vary by destination, and your shipping cost is shown in your panier before you pay.</p>
+    <div class="regions"><span>Asia</span><span>Middle East</span><span>Europe</span><span>Africa</span><span>North America</span><span>South America</span><span>Oceania</span></div>
+  </section>
+
+  <h2 id="about">About us</h2>
+  <section class="about">
+    <div class="about-art" aria-hidden="true"><svg width="150" height="150" viewBox="0 0 48 48"><rect x="5" y="32" width="38" height="11" rx="5.5" fill="var(--ink)"/><circle cx="37" cy="37.500" r="2" fill="var(--accent)"/><circle cx="29" cy="37.500" r="2" fill="var(--bg)"/><rect x="21.500" y="16" width="5" height="18" rx="2.500" fill="var(--ink)"/><path d="M24 21C16 15 14 11 14 8.500C14 5.500 16.300 4 18.500 4C21 4 23 5.500 24 7.500C25 5.500 27 4 29.500 4C31.700 4 34 5.500 34 8.500C34 11 32 15 24 21Z" fill="var(--accent)"/></svg></div>
+    <div>
+      <p>JoyStickLovers started with a simple idea: shopping for intimate products should feel fun, private and free of judgment. No awkward counters, no shame, no surprises on your bank statement.</p>
+      <p>We keep our collection small and easy to browse, choose body-safe materials, and ship everything in plain packaging with nothing on the outside that says what’s inside.</p>
+      <ul><li>Discreet by default: plain packaging and crypto payments</li><li>Body-safe silicone, glass and skin-friendly formulas</li><li>Made for adults 18+, with respect for your privacy</li></ul>
+    </div>
+  </section>
+
+  <h2 id="donate">Support us</h2>
+  <section class="donate">
+    <p>Like what we’re building? Donations help us grow our collection, improve our service and keep prices fair. Every contribution, big or small, is appreciated. Thank you!</p>
+    <div class="coins" id="dcoins"></div>
+    <div class="addr" id="daddr"></div>
+    <button class="btn ghost" id="dcopy">Copy address</button>
+    <p class="note" style="margin-top:10px">Send only the selected coin on its own network.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 JoyStickLovers. Customers must be 18+. Check that these products are legal in your country before ordering. All sales are final on opened hygiene products.</p>
+  <p><a href="#" onclick="openAdd();return false" style="color:inherit">Seller: add a product</a></p></footer>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Panier and checkout"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+
+<script>
+// ---- Edit these ----
+var STORE = {
+  // Demo rates (USD per coin). Replace with a live rate feed or a payment processor.
+  coins: {
+    BTC:{rate:95000,addr:"bc1q9aadenl75amcq0h82xd2x4dcxrxnldq40r34h2",dp:6,net:"Bitcoin"},
+    ETH:{rate:3400,addr:"0x4Bd03E52DA3B0E85A21232635E7F2f6622383D69",dp:5,net:"Ethereum"},
+    USDT:{rate:1,addr:"0x4Bd03E52DA3B0E85A21232635E7F2f6622383D69",dp:2,net:"Ethereum (ERC-20)"},
+    USDC:{rate:1,addr:"0x4Bd03E52DA3B0E85A21232635E7F2f6622383D69",dp:2,net:"Ethereum (ERC-20)"}
+  },
+  shipping: 6,
+  // MetaMask pays in ETH to STORE.coins.ETH.addr. Put your real 0x... address there.
+  metamask: {
+    chainId: "0x1",                                  // 0x1 = Ethereum Mainnet
+    chainName: "Ethereum Mainnet",
+    rpcUrl: "https://cloudflare-eth.com",            // used only if the wallet needs the network added
+    blockExplorer: "https://etherscan.io"
+  }
+};
+var C_PAL = {
+  rose: {name:"Rose Pink",hex:"#e8788f"},
+  black: {name:"Midnight Black",hex:"#221c24"},
+  purple: {name:"Royal Purple",hex:"#7b4b94"},
+  blue: {name:"Ocean Blue",hex:"#3f7f9c"},
+  peach: {name:"Natural Peach",hex:"#e0a88c"},
+  caramel: {name:"Warm Caramel",hex:"#b87c56"},
+  burgundy: {name:"Deep Burgundy",hex:"#7d223c"},
+  clear: {name:"Crystal Clear",hex:"#d8ecf2"},
+  white: {name:"Classic White",hex:"#f4f2f0"}
+};
+var PRODUCTS = [
+  {id:23,name:"Classic silicone dildo",desc:"Smooth, body-safe silicone dildo with a subtle realistic curve.",price:34,c:"#b34d76",cat:"Dildos",img:"/images/classic-silicone-dildo.png",colors:[C_PAL.rose,C_PAL.black,C_PAL.purple,C_PAL.peach],sizesCm:[14,17,20]},
+  {id:24,name:"Dual-density realistic dildo",desc:"Soft outer silicone skin over a firm core for lifelike feel.",price:46,c:"#5c3c4c",cat:"Dildos",img:"/images/dual-density-realistic-dildo.jpg",colors:[C_PAL.black,C_PAL.peach,C_PAL.caramel],sizesCm:[16,19,22]},
+  {id:25,name:"Glass swirl dildo",desc:"Hand-blown borosilicate glass dildo for temperature play.",price:42,c:"#5a8ea6",cat:"Dildos",img:"/images/glass-swirl-dildo.jpg",colors:[C_PAL.clear,C_PAL.blue,C_PAL.rose],sizesCm:[15,18]},
+  {id:26,name:"Suction-cup dildo",desc:"Strong flat suction base sticks securely to smooth surfaces.",price:39,c:"#3b2c3d",cat:"Dildos",img:"/images/suction-cup-dildo.png",colors:[C_PAL.black,C_PAL.purple,C_PAL.rose],sizesCm:[15,18,21]},
+  {id:27,name:"Textured curve dildo",desc:"Subtle anatomical ridges and gentle curve for targeted stimulation.",price:41,c:"#446d9c",cat:"Dildos",img:"/images/textured-curve-dildo.jpg",colors:[C_PAL.blue,C_PAL.purple,C_PAL.black],sizesCm:[14,18,22]},
+  {id:32,name:"Ribbed glass wand dildo",desc:"Sculpted ribbed glass wand for varied internal and external pressure.",price:48,c:"#2e3b4e",cat:"Dildos",img:"/images/ribbed-glass-wand-dildo.png",colors:[C_PAL.black,C_PAL.clear,C_PAL.blue],sizesCm:[16,20]},
+  {id:1,name:"Pocket bullet",desc:"Quiet, rechargeable, waterproof. Fits in a pouch.",price:29,c:"#e8788f",cat:"Vibrators",img:"/images/pocket-bullet.jpg",colors:[C_PAL.blue,C_PAL.rose,C_PAL.black],sizesCm:[9,11]},
+  {id:2,name:"Wand massager",desc:"Powerful, flexible-neck body massager with 8 speeds.",price:59,c:"#7b4b94",cat:"Vibrators",img:"/images/wand-massager.jpg",colors:[C_PAL.white,C_PAL.black,C_PAL.purple],sizesCm:[28,32]},
+  {id:11,name:"Rabbit vibrator",desc:"Dual motors, rechargeable and waterproof.",price:44,c:"#a04fb0",cat:"Vibrators",img:"/images/rabbit-vibrator.jpg",colors:[C_PAL.purple,C_PAL.rose,C_PAL.black],sizesCm:[18,21]},
+  {id:12,name:"Travel massager",desc:"Compact, quiet and rechargeable, with a travel lock.",price:26,c:"#d1607a",cat:"Vibrators",type:"bullet",img:"/images/travel-massager.jpg",colors:[C_PAL.rose,C_PAL.black,C_PAL.blue],sizesCm:[12,15]},
+  {id:28,name:"G-spot curve vibrator",desc:"Angled silicone tip with 10 quiet vibration patterns.",price:38,c:"#d95384",cat:"Vibrators",img:"/images/g-spot-curve-vibrator.jpg",colors:[C_PAL.rose,C_PAL.purple,C_PAL.blue],sizesCm:[16,19]},
+  {id:3,name:"Couples ring",desc:"Stretchy silicone ring with a small vibrating pod.",price:24,c:"#3f7f8c",cat:"Couples",img:"/images/couples-ring.jpg",colors:[C_PAL.black,C_PAL.blue,C_PAL.purple],sizesCm:[5,6]},
+  {id:7,name:"Remote couples vibe",desc:"Wearable vibe with a wireless remote and 10 patterns.",price:49,c:"#c2547a",cat:"Couples",img:"/images/remote-couples-vibe.jpg",colors:[C_PAL.rose,C_PAL.purple,C_PAL.black],sizesCm:[10,13]},
+  {id:29,name:"Couples pulse massager",desc:"Flexible U-shaped couples massager with dual independent motors.",price:54,c:"#3e3347",cat:"Couples",img:"/images/couples-pulse-massager.jpg",colors:[C_PAL.black,C_PAL.purple,C_PAL.rose],sizesCm:[14,17]},
+  {id:4,name:"Silk blindfold set",desc:"Soft silk blindfold with padded, adjustable cuffs.",price:34,c:"#2b1427",cat:"Bondage",img:"/images/silk-blindfold-set.jpg",colors:[C_PAL.black,C_PAL.burgundy,C_PAL.rose],sizesCm:[]},
+  {id:8,name:"Satin restraint rope",desc:"Soft 5 m satin rope that’s gentle on skin.",price:18,c:"#4a3b6b",cat:"Bondage",img:"/images/satin-restraint-rope.jpg",colors:[C_PAL.burgundy,C_PAL.black,C_PAL.purple],sizesCm:[]},
+  {id:14,name:"Feather tickler",desc:"Soft feathers on a slim handle for slow, teasing touch.",price:12,c:"#9b6fb5",cat:"Bondage",type:"feather",img:"/images/feather-tickler.jpg",colors:[C_PAL.black,C_PAL.rose,C_PAL.purple],sizesCm:[40]},
+  {id:15,name:"Soft wrist cuffs",desc:"Padded, adjustable cuffs with quick-release clips.",price:27,c:"#3b2a4d",cat:"Bondage",type:"cuffs",img:"/images/soft-wrist-cuffs.png",colors:[C_PAL.purple,C_PAL.black,C_PAL.burgundy],sizesCm:[]},
+  {id:5,name:"Warming massage oil",desc:"Vanilla and sandalwood. Skin-safe, 100 ml.",price:19,c:"#d98f3e",cat:"Massage & oils",img:"/images/warming-massage-oil.jpg",colors:[],sizesCm:[]},
+  {id:9,name:"Massage candle",desc:"Soy wax that melts into a warm, skin-safe oil.",price:22,c:"#e0a55a",cat:"Massage & oils",img:"/images/massage-candle.jpg",colors:[],sizesCm:[]},
+  {id:13,name:"Couples massage kit",desc:"Candle, oil and a silk eye mask in a gift box.",price:39,c:"#c98a4b",cat:"Massage & oils",type:"box",img:"/images/couples-massage-kit.jpg",colors:[],sizesCm:[]},
+  {id:6,name:"Water-based lubricant",desc:"Fragrance-free, body-safe formula, 150 ml.",price:14,c:"#5a8fd1",cat:"Lubricants",img:"/images/water-based-lubricant.jpg",colors:[],sizesCm:[]},
+  {id:10,name:"Sensitive-skin lubricant",desc:"Hypoallergenic, pH-balanced water-based gel, 100 ml.",price:16,c:"#6fb1c4",cat:"Lubricants",img:"/images/sensitive-skin-lubricant.jpg",colors:[],sizesCm:[]},
+  {id:30,name:"Silicone-based glide",desc:"Long-lasting, velvety silicone lubricant, 120 ml.",price:21,c:"#356b73",cat:"Lubricants",img:"/images/silicone-based-glide.jpg",colors:[],sizesCm:[]},
+  {id:16,name:"Toy cleaner",desc:"Gentle, fragrance-free spray for silicone and glass.",price:13,c:"#6aa8a0",cat:"Care & cleaning",type:"bottle",img:"/images/toy-cleaner.jpg",colors:[],sizesCm:[]},
+  {id:17,name:"Storage pouch",desc:"Soft, lined drawstring pouch with a plain exterior.",price:11,c:"#7a6a9c",cat:"Care & cleaning",type:"box",img:"/images/storage-pouch.jpg",colors:[C_PAL.black,C_PAL.purple],sizesCm:[]},
+  {id:31,name:"Discreet travel case",desc:"Hard-shell zippered travel case with velvet interior dividers.",price:24,c:"#46444a",cat:"Care & cleaning",img:"/images/discreet-travel-case.jpg",colors:[C_PAL.black],sizesCm:[]},
+  {id:18,name:"Classic adult doll, 165 cm",desc:"Full-size adult doll with soft-touch skin and a posable skeleton.",price:690,c:"#b05a7a",cat:"Dolls",type:"doll",img:"/images/classic-adult-doll-165-cm.jpg",colors:[C_PAL.peach,C_PAL.caramel],sizesCm:[165]},
+  {id:19,name:"Premium silicone adult doll, 160 cm",desc:"Detailed silicone finish and a posable metal skeleton.",price:1290,c:"#8a4b8f",cat:"Dolls",type:"doll",img:"/images/premium-silicone-adult-doll-160-cm.jpg",colors:[C_PAL.peach,C_PAL.caramel],sizesCm:[160]},
+  {id:20,name:"Torso doll, 65 cm",desc:"Compact adult torso doll that is easier to store and ship.",price:249,c:"#5b6fa8",cat:"Dolls",type:"torso",img:"/images/torso-doll-65-cm.jpg",colors:[C_PAL.peach,C_PAL.caramel],sizesCm:[65]},
+  {id:21,name:"Doll care kit",desc:"Gentle cleaner, powder and a soft cloth for adult dolls.",price:39,c:"#4f9a8e",cat:"Dolls",type:"box",img:"/images/doll-care-kit.jpg",colors:[],sizesCm:[]},
+  {id:22,name:"Mystery kit",desc:"A surprise selection from our collection.",price:20,c:"#7a3fa0",cat:"Exclusive offers",type:"box",img:"/images/mystery-kit.jpg",colors:[],sizesCm:[],hidden:true}
+];
+// ---- App ----
+var cart = {};
+try{
+  var rawCart = JSON.parse(localStorage.getItem("jsl_cart")||"{}") || {};
+  Object.keys(rawCart).forEach(function(k){
+    var v = rawCart[k];
+    if(typeof v === "number" && v > 0 && /^\d+$/.test(k)){
+      cart[k+"||"] = {id:Number(k), color:"", sizeCm:null, qty:v};
+    } else if(v && typeof v === "object" && v.id && v.qty > 0){
+      cart[k] = v;
+    }
+  });
+}catch(e){ cart = {}; }
+var step = "cart", coin = "ETH", orderId = "", ship = {}, txHashSent = "";
+var selectedOpts = {};
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var $ = function(s){return document.querySelector(s)};
+var money = function(n){return "$" + n.toFixed(2)};
+// Each step up in size (2nd option, 3rd option, ...) adds this much to the price.
+var SIZE_UPCHARGE = 4;
+function sizeIndex(p, sizeCm){
+  var sizes = Array.isArray(p.sizesCm) ? p.sizesCm : [];
+  var i = sizes.indexOf(Number(sizeCm));
+  return i > 0 ? i : 0;
+}
+function priceFor(p, sizeCm){ return p.price + sizeIndex(p, sizeCm) * SIZE_UPCHARGE; }
+
+document.getElementById("yes").onclick = function(){ $("#gate").style.display = "none"; };
+
+var TYPE = {1:'bullet',2:'wand',3:'ring',4:'mask',5:'bottle',6:'bottle',7:'bullet',8:'rope',9:'candle',10:'bottle',11:'rabbit'};
+var SH = 'rgba(0,0,0,.22)';
+var SHAPES = {
+ bullet:'<rect x="48" y="14" width="24" height="92" rx="12" fill="#fff"/><rect x="48" y="70" width="24" height="10" fill="'+SH+'"/>',
+ wand:'<circle cx="60" cy="30" r="22" fill="#fff"/><rect x="50" y="48" width="20" height="62" rx="10" fill="#fff"/><rect x="50" y="78" width="20" height="8" fill="'+SH+'"/>',
+ ring:'<circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="16"/><circle cx="60" cy="24" r="8" fill="'+SH+'"/>',
+ mask:'<path d="M12 50c14-12 28-14 48-6 20-8 34-6 48 6 0 22-16 34-30 30-8-2-12-8-18-8s-10 6-18 8C28 84 12 72 12 50z" fill="#fff"/><path d="M6 56h10M104 56h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+ bottle:'<rect x="50" y="8" width="20" height="14" rx="3" fill="#fff"/><rect x="38" y="22" width="44" height="88" rx="12" fill="#fff"/><rect x="44" y="54" width="32" height="30" rx="4" fill="'+SH+'"/>',
+ rope:'<ellipse cx="60" cy="76" rx="40" ry="22" fill="none" stroke="#fff" stroke-width="10"/><ellipse cx="60" cy="66" rx="28" ry="14" fill="none" stroke="#fff" stroke-width="10"/><path d="M92 60c14-12 12-30 20-40" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>',
+ candle:'<path d="M60 6c10 12 10 20 0 26-10-6-10-14 0-26z" fill="#fff"/><rect x="36" y="38" width="48" height="68" rx="8" fill="#fff"/><rect x="36" y="58" width="48" height="10" fill="'+SH+'"/>',
+ rabbit:'<rect x="46" y="40" width="28" height="72" rx="14" fill="#fff"/><rect x="28" y="6" width="16" height="48" rx="8" fill="#fff" transform="rotate(-12 36 30)"/><rect x="76" y="6" width="16" height="48" rx="8" fill="#fff" transform="rotate(12 84 30)"/>',
+ doll:'<circle cx="60" cy="24" r="16" fill="#fff"/><path d="M30 112c0-30 8-56 30-56s30 26 30 56z" fill="#fff"/>',
+ torso:'<circle cx="60" cy="22" r="15" fill="#fff"/><path d="M32 42h56l-6 56H38z" fill="#fff"/><rect x="38" y="98" width="44" height="8" rx="4" fill="'+SH+'"/>',
+ feather:'<path d="M26 104C14 54 46 14 98 12 96 60 70 94 26 104z" fill="#fff"/><path d="M26 104L84 30" stroke="'+SH+'" stroke-width="4" fill="none"/>',
+ cuffs:'<circle cx="38" cy="62" r="24" fill="none" stroke="#fff" stroke-width="12"/><circle cx="82" cy="62" r="24" fill="none" stroke="#fff" stroke-width="12"/><rect x="50" y="56" width="20" height="12" rx="3" fill="'+SH+'"/>',
+ box:'<rect x="22" y="34" width="76" height="64" rx="8" fill="#fff"/><path d="M22 52h76" stroke="'+SH+'" stroke-width="6"/><rect x="52" y="52" width="16" height="14" rx="3" fill="'+SH+'"/>'
+};
+var DETAILS = {
+1:['A small, quiet bullet vibrator that slips into a pouch or pocket. Five intensity levels and a smooth silicone finish, with a USB charger included.','Body-safe silicone|Five intensity levels|USB rechargeable|Waterproof'],
+2:['A full-size wand with a flexible neck and a soft, rounded head, made for deep, steady massage. Eight speeds and a quiet motor.','Silicone head|8 speeds|USB rechargeable|Length: about 30 cm'],
+3:['A stretchy silicone ring with a small vibrating pod, made to be shared.','Stretchy silicone|Rechargeable|One size|Waterproof'],
+4:['A soft silk-feel blindfold plus padded, adjustable cuffs, for slowing things down and building anticipation.','Silk-feel fabric|Adjustable straps|Padded cuffs|Hand wash only'],
+5:['A vanilla and sandalwood oil that warms gently on the skin. Silky, skin-safe and easy to spread.','100 ml|Vanilla and sandalwood|Skin-safe|Oil-based: not for use with latex'],
+6:['A fragrance-free, water-based lubricant that feels natural and rinses off easily.','150 ml|Water-based|Fragrance-free|Safe with latex and silicone toys'],
+7:['A wearable vibe with a wireless remote, so a partner can control it from across the room. Ten patterns and a rechargeable battery.','Wireless remote|10 patterns|Silicone|USB rechargeable'],
+8:['A soft, smooth 5 m satin rope for decorative ties, gentle on the skin.','5 m length|Satin finish|Safety first: keep scissors nearby and never leave anyone tied up alone'],
+9:['A soy wax candle that melts into a warm, skin-safe oil. It sets the mood and doubles as a massage oil.','Soy wax|Skin-safe when melted|Test on your wrist first'],
+10:['A hypoallergenic, pH-balanced water-based gel made for sensitive skin.','100 ml|Hypoallergenic|pH-balanced|Water-based'],
+11:['A dual-motor vibrator with a bendable shaft. Rechargeable, waterproof and easy to clean.','Dual motors|Silicone|USB rechargeable|Waterproof'],
+12:['A compact massager with a travel lock, so it won’t switch on in your bag. Quiet and discreet.','Travel lock|USB rechargeable|Silicone|Fits in a pouch'],
+13:['A gift box with a massage candle, a bottle of oil and a silk eye mask. Everything you need for a slow evening.','Candle, oil and eye mask|Gift box|Plain outer packaging'],
+14:['A soft feather tickler on a slim handle, made for slow, teasing touch.','Soft feathers|Slim handle|About 40 cm long'],
+15:['Padded, adjustable faux-leather cuffs with quick-release clips for easy removal.','Faux leather|Adjustable fit|Quick-release clips|Padded lining'],
+16:['A gentle, fragrance-free toy cleaner that cleans without harsh residue. Spray, wipe and you are done.','150 ml|Fragrance-free|For silicone and glass toys'],
+17:['A soft, lined drawstring pouch with a plain exterior, for keeping your toys private and dust-free.','Soft lining|Drawstring closure|Plain exterior'],
+18:['A full-size adult doll with soft-touch skin and a posable metal skeleton. Adult proportions at 165 cm. Ships in a plain, unmarked crate.','Height: 165 cm|Soft-touch TPE|Posable metal skeleton|Adults only (18+)|Shipped in a plain crate'],
+19:['A premium adult doll in silicone with a detailed finish and a posable metal skeleton, made for adult collectors. Ships in a plain, unmarked crate.','Height: 160 cm|Silicone|Posable metal skeleton|Adults only (18+)|Shipped in a plain crate'],
+20:['A compact 65 cm adult torso doll in soft-touch material, easier to store and to ship.','Height: 65 cm|Soft-touch TPE|Easy to store|Adults only (18+)'],
+21:['A care kit for adult dolls with a gentle cleaner, powder and a soft cloth.','Cleaner, powder and cloth|Fragrance-free|Keeps skin soft'],
+22:['A surprise selection of products from our collection, picked at random and shipped in plain packaging.','Random selection|Plain packaging|20 USDT plus shipping']
+};
+function fitImg(img){
+  if(img.naturalWidth && img.naturalHeight && (img.naturalHeight / img.naturalWidth > 1.08)){
+    img.classList.add('contain');
+  }
+}
+function artHtml(p){
+  if(p.img) return '<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" onload="fitImg(this)" loading="lazy">';
+  var t = p.type || TYPE[p.id] || 'box';
+  return '<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="'+esc(p.name)+'" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))">'+(SHAPES[t]||SHAPES.box)+'</svg>';
+}
+function getOpts(p){
+  var cur = selectedOpts[p.id] || {};
+  var colors = Array.isArray(p.colors) ? p.colors : [];
+  var sizes = Array.isArray(p.sizesCm) ? p.sizesCm : [];
+  var color = cur.color || '';
+  if(!color && activeColor !== 'All' && colors.some(function(c){return c.name===activeColor;})) color = activeColor;
+  if(!color && colors.length) color = colors[0].name;
+  var sizeCm = cur.sizeCm || null;
+  if(!sizeCm && /^\d+$/.test(activeCm) && sizes.indexOf(Number(activeCm)) !== -1) sizeCm = Number(activeCm);
+  if(!sizeCm && sizes.length) sizeCm = sizes[0];
+  return {color: color, sizeCm: sizeCm};
+}
+function pickOpt(id, field, val, inModal){
+  var p = PRODUCTS.filter(function(x){return x.id===id})[0];
+  if(!p) return;
+  var cur = getOpts(p);
+  if(field==='color') cur.color = val;
+  if(field==='sizeCm') cur.sizeCm = Number(val);
+  selectedOpts[id] = cur;
+  renderGrid();
+  if(inModal) showProduct(id);
+}
+function optsHtml(p, inModal){
+  var colors = Array.isArray(p.colors) ? p.colors : [];
+  var sizes = Array.isArray(p.sizesCm) ? p.sizesCm : [];
+  if(!colors.length && !sizes.length) return '';
+  var cur = getOpts(p), html = '<div class="'+(inModal?'m-opts':'opt-wrap')+'">';
+  if(colors.length){
+    html += '<div class="opt-line"><span class="opt-lbl">Color'+(inModal?': '+esc(cur.color):'')+'</span>'+
+      colors.map(function(c){
+        var sel = c.name === cur.color;
+        return '<button type="button" class="sw" style="background:'+esc(c.hex)+'" title="'+esc(c.name)+'" aria-label="Color '+esc(c.name)+'" aria-pressed="'+sel+'" onclick="event.stopPropagation();pickOpt('+p.id+',\'color\',\''+esc(c.name).replace(/'/g,"\\'")+'\','+(!!inModal)+')"></button>';
+      }).join('')+
+      (!inModal && cur.color ? '<span class="note" style="font-size:11px;margin-left:3px">'+esc(cur.color)+'</span>' : '')+
+    '</div>';
+  }
+  if(sizes.length){
+    html += '<div class="opt-line"><span class="opt-lbl">Size (cm)</span>'+
+      sizes.map(function(cm, i){
+        var sel = cm === cur.sizeCm;
+        var extra = i * SIZE_UPCHARGE;
+        return '<button type="button" class="cm-pill" aria-pressed="'+sel+'" onclick="event.stopPropagation();pickOpt('+p.id+',\'sizeCm\','+cm+','+(!!inModal)+')">'+cm+' cm'+(extra?' <span style="opacity:.75;font-weight:500">+$'+extra+'</span>':'')+'</button>';
+      }).join('')+
+    '</div>';
+  }
+  return html + '</div>';
+}
+function showProduct(id){
+  var p = PRODUCTS.filter(function(x){return x.id===id})[0], det = DETAILS[id];
+  var long = p.long || (det && det[0]) || p.desc;
+  var specs = Array.isArray(p.specs) && p.specs.length ? p.specs : (det && det[1] ? det[1].split('|') : []);
+  $('#modal').innerHTML = '<div class="m-art" style="background:'+p.c+'">'+artHtml(p)+'</div><div class="m-body"><span class="cat">'+esc(p.cat)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(long)+'</p>'+
+    optsHtml(p, true)+
+    (specs.length ? '<ul>'+specs.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>' : '')+
+    '<div class="row"><span class="total">'+money(priceFor(p, getOpts(p).sizeCm))+'</span><button class="btn" onclick="add('+p.id+',true);closeModalOnly()">Add to panier</button></div>'+
+    '<p><button class="btn ghost" onclick="closeDrawer()">Close</button></p></div>';
+  $('#modal').classList.add('open'); $('#overlay').classList.add('open');
+}
+function closeModalOnly(){ $('#modal').classList.remove('open'); }
+var CAT_ORDER = ['Dildos','Vibrators','Couples','Bondage','Massage & oils','Lubricants','Care & cleaning','Dolls'];
+var CATS = ['All'];
+function refreshCats(){
+  var found = PRODUCTS.filter(function(p){return !p.hidden}).map(function(p){return p.cat}).filter(function(c,i,a){return a.indexOf(c)===i});
+  var ordered = CAT_ORDER.filter(function(c){return found.indexOf(c)!==-1});
+  var extra = found.filter(function(c){return CAT_ORDER.indexOf(c)===-1});
+  CATS = ['All'].concat(ordered).concat(extra);
+}
+refreshCats();
+function openAdd(){
+  $('#modal').innerHTML = '<div class="m-body"><h3>Add a product</h3>'+
+  '<label class="fld">Name<input id="n_name"></label>'+
+  '<label class="fld">Category<select id="n_cat">'+CATS.slice(1).map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('')+'<option value="__new">New category…</option></select></label>'+
+  '<label class="fld" id="n_newwrap" style="display:none">New category name<input id="n_newcat"></label>'+
+  '<label class="fld">Price (USD)<input id="n_price" type="number" min="0" step="0.01" inputmode="decimal"></label>'+
+  '<label class="fld">Colors (optional, comma-separated)<input id="n_colors" placeholder="Rose Pink, Midnight Black, Royal Purple"></label>'+
+  '<label class="fld">Sizes in cm (optional, comma-separated)<input id="n_sizes" placeholder="14, 17, 20"></label>'+
+  '<label class="fld">Description<textarea id="n_desc" rows="4"></textarea></label>'+
+  '<label class="fld">Photo (optional)<input id="n_img" type="file" accept="image/*"></label>'+
+  '<div class="err" id="n_err" role="alert"></div>'+
+  '<p class="note">Products added here are saved to the MongoDB database.</p>'+
+  '<div class="row"><button class="btn ghost" onclick="closeDrawer()">Cancel</button><button class="btn" id="n_save" onclick="saveProduct()">Add product</button></div></div>';
+  $('#n_cat').onchange = function(){ $('#n_newwrap').style.display = this.value==='__new' ? 'block' : 'none'; };
+  $('#modal').classList.add('open'); $('#overlay').classList.add('open');
+}
+function saveProduct(){
+  var name=$('#n_name').value.trim(), price=parseFloat($('#n_price').value), desc=$('#n_desc').value.trim(), cat=$('#n_cat').value, f=$('#n_img').files[0];
+  if(cat==='__new') cat=$('#n_newcat').value.trim();
+  if(!name||!cat||isNaN(price)||price<0||!desc){ $('#n_err').textContent='Please fill in the name, category, price and description.'; return; }
+  if(f && f.size>3000000){ $('#n_err').textContent='Please choose a photo under 3 MB.'; return; }
+  var rawCols = ($('#n_colors') ? $('#n_colors').value : '').split(',').map(function(s){return s.trim()}).filter(Boolean);
+  var palByName = {}; Object.keys(C_PAL).forEach(function(k){ palByName[C_PAL[k].name.toLowerCase()] = C_PAL[k]; });
+  var colors = rawCols.map(function(n){ return palByName[n.toLowerCase()] || {name:n, hex:'#8a4b73'}; });
+  var sizesCm = ($('#n_sizes') ? $('#n_sizes').value : '').split(',').map(function(s){return parseFloat(s)}).filter(function(n){return !isNaN(n) && n>0});
+  function done(img){
+    var btn = $('#n_save');
+    if(btn){ btn.disabled = true; btn.textContent = 'Saving…'; }
+    fetch('/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, cat: cat, price: price, desc: desc, img: img || '', colors: colors, sizesCm: sizesCm })
+    }).then(function(r){
+      return r.json().then(function(d){ if(!r.ok) throw new Error(d.error || 'Failed to save product'); return d; });
+    }).then(function(saved){
+      PRODUCTS.push(saved);
+      refreshCats(); activeCat=saved.cat; activeColor='All'; activeCm='All'; renderChips(); renderFilters(); renderGrid(); closeDrawer();
+      $('#shop').scrollIntoView({behavior:'smooth'});
+    }).catch(function(err){
+      if(btn){ btn.disabled = false; btn.textContent = 'Add product'; }
+      $('#n_err').textContent = err.message || 'Could not save product to MongoDB.';
+    });
+  }
+  if(f){ var r=new FileReader(); r.onload=function(){done(r.result)}; r.readAsDataURL(f); } else done('');
+}
+var activeCat = "All", activeColor = "All", activeCm = "All";
+var CM_RANGES = [
+  {id:"All", label:"All (cm)"},
+  {id:"under14", label:"≤ 13 cm", min:0, max:13},
+  {id:"14-16", label:"14–16 cm", min:14, max:16},
+  {id:"17-19", label:"17–19 cm", min:17, max:19},
+  {id:"20-24", label:"20–24 cm", min:20, max:24},
+  {id:"25-40", label:"25–40 cm", min:25, max:40},
+  {id:"65-165", label:"65–165 cm", min:65, max:200}
+];
+function matchesCm(p, cmVal){
+  if(cmVal === "All") return true;
+  var sizes = Array.isArray(p.sizesCm) ? p.sizesCm : [];
+  if(!sizes.length) return false;
+  if(/^\d+$/.test(cmVal)) return sizes.indexOf(Number(cmVal)) !== -1;
+  var rng = CM_RANGES.filter(function(r){return r.id===cmVal})[0];
+  if(!rng) return true;
+  return sizes.some(function(n){ return n >= rng.min && n <= rng.max; });
+}
+function filteredProducts(){
+  return PRODUCTS.filter(function(p){
+    if(p.hidden) return false;
+    if(activeCat !== "All" && p.cat !== activeCat) return false;
+    if(activeColor !== "All"){
+      var cols = Array.isArray(p.colors) ? p.colors : [];
+      if(!cols.some(function(c){return c.name === activeColor;})) return false;
+    }
+    if(!matchesCm(p, activeCm)) return false;
+    return true;
+  });
+}
+function renderFilters(){
+  var catPool = PRODUCTS.filter(function(p){ return !p.hidden && (activeCat==="All" || p.cat===activeCat); });
+  var colorMap = {}, colorList = [];
+  catPool.forEach(function(p){
+    (p.colors||[]).forEach(function(c){
+      if(!colorMap[c.name]){ colorMap[c.name] = c; colorList.push(c); }
+    });
+  });
+  if(activeColor !== "All" && !colorMap[activeColor]) activeColor = "All";
+  var cf = $("#colorFilter");
+  if(cf){
+    if(!colorList.length){
+      cf.style.display = 'none';
+    } else {
+      cf.style.display = 'flex';
+      cf.innerHTML = '<span class="filter-title">Color</span>'+
+        '<button type="button" class="fchip" aria-pressed="'+(activeColor==="All")+'" onclick="setColor(\'All\')">All colors</button>'+
+        colorList.map(function(c){
+          return '<button type="button" class="fchip" aria-pressed="'+(activeColor===c.name)+'" onclick="setColor(\''+esc(c.name).replace(/'/g,"\\'")+'\')"><span class="dot" style="background:'+esc(c.hex)+'"></span>'+esc(c.name)+'</button>';
+        }).join('');
+    }
+  }
+  var exactSizes = [], sizeSeen = {};
+  catPool.forEach(function(p){
+    (p.sizesCm||[]).forEach(function(n){ if(!sizeSeen[n]){ sizeSeen[n]=true; exactSizes.push(n); } });
+  });
+  exactSizes.sort(function(a,b){return a-b;});
+  var cmf = $("#cmFilter");
+  if(cmf){
+    if(!exactSizes.length){
+      cmf.style.display = 'none';
+    } else {
+      cmf.style.display = 'flex';
+      var useExact = activeCat !== "All" || exactSizes.length <= 10;
+      if(useExact){
+        if(activeCm !== "All" && !sizeSeen[Number(activeCm)]) activeCm = "All";
+        cmf.innerHTML = '<span class="filter-title">Size (cm)</span>'+
+          '<button type="button" class="fchip" aria-pressed="'+(activeCm==="All")+'" onclick="setCm(\'All\')">All (cm)</button>'+
+          exactSizes.map(function(cm){
+            return '<button type="button" class="fchip" aria-pressed="'+(activeCm===String(cm))+'" onclick="setCm(\''+cm+'\')">'+cm+' cm</button>';
+          }).join('');
+      } else {
+        var availRanges = CM_RANGES.filter(function(r){
+          return r.id==="All" || catPool.some(function(p){return matchesCm(p, r.id);});
+        });
+        cmf.innerHTML = '<span class="filter-title">Size (cm)</span>'+
+          availRanges.map(function(r){
+            return '<button type="button" class="fchip" aria-pressed="'+(activeCm===r.id)+'" onclick="setCm(\''+r.id+'\')">'+esc(r.label)+'</button>';
+          }).join('');
+      }
+    }
+  }
+  var bar = document.querySelector('.filters-bar');
+  if(bar) bar.style.display = (colorList.length || exactSizes.length) ? 'flex' : 'none';
+}
+function setColor(c){ activeColor = c; renderFilters(); renderGrid(); }
+function setCm(cm){ activeCm = cm; renderFilters(); renderGrid(); }
+function resetFilters(){ activeCat="All"; activeColor="All"; activeCm="All"; renderChips(); renderFilters(); renderGrid(); }
+function renderGrid(){
+  var list = filteredProducts();
+  if(!list.length){
+    $("#grid").innerHTML = '<div class="empty-state"><p>No products in this category yet.</p><button class="btn ghost" onclick="resetFilters()">Show all products</button></div>';
+    return;
+  }
+  $("#grid").innerHTML = list.map(function(p){
+    return '<article class="card"><div class="art" onclick="showProduct('+p.id+')" style="cursor:pointer;background:'+p.c+'">'+artHtml(p)+'</div>'+
+    '<div class="body"><span class="cat">'+esc(p.cat)+'</span><h3><a href="#" class="plink" onclick="showProduct('+p.id+');return false">'+esc(p.name)+'</a></h3><p>'+esc(p.desc)+'</p>'+
+    '<div class="row"><span class="price">'+money(p.price)+'</span>'+
+    '<button class="add" onclick="add('+p.id+')">Add to panier</button></div></div></article>';
+  }).join("");
+}
+function renderChips(){
+  $("#chips").innerHTML = CATS.map(function(c,i){
+    var vis = PRODUCTS.filter(function(p){return !p.hidden}); var n = c==="All" ? vis.length : vis.filter(function(p){return p.cat===c}).length;
+    return '<button class="chip" aria-pressed="'+(c===activeCat)+'" onclick="setCat('+i+')">'+esc(c)+' <span>'+n+'</span></button>';
+  }).join("");
+}
+function setCat(i){ activeCat = CATS[i]; activeColor = "All"; activeCm = "All"; renderChips(); renderFilters(); renderGrid(); }
+renderChips(); renderFilters(); renderGrid(); update();
+fetch('/api/products').then(function(r){ return r.ok ? r.json() : null; }).then(function(list){
+  if(Array.isArray(list) && list.length){
+    PRODUCTS = list;
+    refreshCats(); renderChips(); renderFilters(); renderGrid(); update();
+  }
+}).catch(function(){});
+var DONATE = {BTC:'bc1q-REPLACE-WITH-YOUR-DONATION-BTC-ADDRESS',ETH:'0xREPLACE_WITH_YOUR_DONATION_ETH_ADDRESS',USDT:'T-REPLACE-WITH-YOUR-DONATION-USDT-TRC20-ADDRESS',USDC:'0xREPLACE_WITH_YOUR_DONATION_USDC_ADDRESS',LTC:'ltc1q-REPLACE-WITH-YOUR-DONATION-LTC-ADDRESS'}, dcoin = 'USDT';
+function setDcoin(k){ dcoin = k; renderDonate(); }
+function renderDonate(){
+  $('#dcoins').innerHTML = Object.keys(DONATE).map(function(k){return '<button class="coin" aria-pressed="'+(k===dcoin)+'" onclick="setDcoin(this.textContent)">'+k+'</button>';}).join('');
+  $('#daddr').textContent = DONATE[dcoin];
+  var b = $('#dcopy'); b.textContent = 'Copy address';
+  b.onclick = function(){ try{ navigator.clipboard.writeText(DONATE[dcoin]).then(function(){b.textContent='Address copied'}); }catch(e){ b.textContent='Select and copy the address'; } };
+}
+renderDonate();
+function add(id, fromModal){
+  var p = PRODUCTS.filter(function(x){return x.id===id})[0];
+  if(!p) return;
+  // When a product has colors or sizes, choose them in the product view first.
+  var hasOpts = (Array.isArray(p.colors) && p.colors.length) || (Array.isArray(p.sizesCm) && p.sizesCm.length);
+  if(hasOpts && !fromModal){ showProduct(id); return; }
+  var opts = getOpts(p);
+  var key = id+'|'+(opts.color||'')+'|'+(opts.sizeCm||'');
+  if(!cart[key]) cart[key] = {id:id, color:opts.color||'', sizeCm:opts.sizeCm||null, qty:0};
+  cart[key].qty += 1;
+  update(); openDrawer("cart");
+}
+function changeLine(idx,d){
+  var its = items(), row = its[idx];
+  if(!row || !cart[row.key]) return;
+  cart[row.key].qty += d;
+  if(cart[row.key].qty <= 0) delete cart[row.key];
+  update();
+}
+function items(){
+  return Object.keys(cart).map(function(k){
+    var entry = cart[k];
+    var p = PRODUCTS.filter(function(x){return x.id===entry.id})[0];
+    if(!p) return null;
+    return {key:k, p:p, qty:entry.qty, color:entry.color, sizeCm:entry.sizeCm, unitPrice:priceFor(p, entry.sizeCm)};
+  }).filter(Boolean);
+}
+function subtotal(){ return items().reduce(function(s,it){return s+it.unitPrice*it.qty},0); }
+function total(){ return subtotal() ? subtotal()+STORE.shipping : 0; }
+function update(){
+  try{ localStorage.setItem("jsl_cart", JSON.stringify(cart)); }catch(e){}
+  $("#count").textContent = Object.keys(cart).reduce(function(a,k){return a+(cart[k].qty||0)},0);
+  if($("#drawer").classList.contains("open")) render();
+}
+function openDrawer(s){ step = s; render(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#modal").classList.remove("open"); $("#overlay").classList.remove("open"); }
+$("#openCart").onclick = function(){ openDrawer(step==="done"?"cart":step); };
+$("#overlay").onclick = closeDrawer;
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrawer(); });
+
+function render(){
+  var d = $("#drawer"), head = '<div class="row" style="margin-top:0"><h3>'+
+    {cart:"Panier",ship:"Shipping details",pay:"Pay with crypto",done:"Order placed"}[step]+'</h3><button class="btn ghost" onclick="closeDrawer()">Close</button></div>';
+  if(step==="cart"){
+    var its = items();
+    if(!its.length){ d.innerHTML = head+'<p>Your panier is empty. Add something from the collection to get started.</p>'; return; }
+    d.innerHTML = head + its.map(function(it, idx){
+      var meta = [];
+      if(it.color) meta.push(esc(it.color));
+      if(it.sizeCm) meta.push(it.sizeCm+' cm');
+      meta.push(money(it.unitPrice)+' each');
+      return '<div class="line"><div><b>'+esc(it.p.name)+'</b><div class="note">'+meta.join(' · ')+'</div></div>'+
+      '<div class="qty"><button aria-label="Remove one" onclick="changeLine('+idx+',-1)">−</button> '+it.qty+' <button aria-label="Add one" onclick="changeLine('+idx+',1)">+</button></div></div>';
+    }).join("") +
+    '<div class="line"><span>Subtotal</span><span>'+money(subtotal())+'</span></div>'+
+    '<div class="line"><span>Discreet shipping</span><span>'+money(STORE.shipping)+'</span></div>'+
+    '<div class="row"><span class="total">'+money(total())+'</span><button class="btn" onclick="openDrawer(\'ship\')">Continue to shipping</button></div>';
+  } else if(step==="ship"){
+    var F=[["first","First name","given-name"],["last","Surname","family-name"],["street","Street address","address-line1"],["apt","Apartment or department (optional)","address-line2"],["zip","ZIP / postal code","postal-code"]];
+    d.innerHTML = head+'<p class="note">Where should we send your order? The package has no logos or product names.</p>'+
+    F.map(function(f){return '<label class="fld">'+f[1]+'<input id="f_'+f[0]+'" autocomplete="'+f[2]+'" value="'+esc(ship[f[0]])+'"'+'></label>';}).join("")+
+    countryPhoneHtml()+'<div class="err" id="err" role="alert"></div>'+
+    '<div class="row"><button class="btn ghost" onclick="saveShip(true)">Back to panier</button><button class="btn" onclick="saveShip()">Continue to payment</button></div>';
+  } else if(step==="pay"){
+    var c = STORE.coins[coin], amt = (total()/c.rate).toFixed(c.dp);
+    var mmHtml = '';
+    if(coin === 'ETH'){
+      mmHtml = '<div class="mm-box">'+
+        '<p class="note">Pay instantly from your MetaMask wallet. Your browser will ask you to connect and confirm.</p>'+
+        '<button class="btn" id="mm_pay" onclick="payWithMetaMask()">Pay '+amt+' ETH with MetaMask</button>'+
+        '<p class="note" id="mm_status"></p>'+
+      '</div>';
+    }
+    d.innerHTML = head + '<p class="note">Choose a coin, then send the exact amount to our address.</p>'+
+    '<div class="coins">'+Object.keys(STORE.coins).map(function(k){
+      return '<button class="coin" aria-pressed="'+(k===coin)+'" onclick="coin=\''+k+'\';render()">'+k+'</button>';
+    }).join("")+'</div>'+
+    '<div class="line"><span>Order total</span><span>'+money(total())+'</span></div>'+
+    '<p>Send exactly</p><div class="total">'+amt+' '+coin+'</div>'+
+    mmHtml+
+    '<p>To this address</p><div class="addr" id="addr">'+c.addr+'</div>'+
+    '<div class="err" id="pay_err" role="alert"></div>'+
+    '<div class="row"><button class="btn ghost" id="copy">Copy address</button><button class="btn" id="pay_btn" onclick="finish()">I’ve sent the payment</button></div>'+
+    '<p class="note">Send only '+coin+' on '+(c.net || 'its own network')+'. Coins sent on the wrong network can’t be recovered. Rates shown are estimates and are locked for 15 minutes in a live store.</p>'+
+    '<button class="btn ghost" onclick="openDrawer(\'ship\')">Back to shipping</button>';
+    $("#copy").onclick = function(){
+      var b = this;
+      try{ navigator.clipboard.writeText(c.addr).then(function(){b.textContent="Address copied"}); }catch(e){ b.textContent="Select and copy the address"; }
+    };
+  } else {
+    d.innerHTML = head + '<p>Thanks, '+esc(ship.first)+'. Your order <b>'+orderId+'</b> is waiting for network confirmation. We’ll ship in plain packaging as soon as your payment confirms.</p>'+
+    (txHashSent ? '<p class="note">Transaction: <a href="'+esc(STORE.metamask.blockExplorer+'/tx/'+txHashSent)+'" target="_blank" rel="noopener">'+esc(txHashSent)+'</a></p>' : '')+
+    '<p class="note">Shipping to: '+esc(ship.first+' '+ship.last+', '+ship.street+(ship.apt?', '+ship.apt:'')+', '+ship.zip+', '+ship.country)+'</p>'+
+    '<button class="btn" onclick="closeDrawer()">Keep shopping</button>';
+  }
+}
+var COUNTRIES = "Afghanistan|+93,Albania|+355,Algeria|+213,Andorra|+376,Angola|+244,Argentina|+54,Armenia|+374,Australia|+61,Austria|+43,Azerbaijan|+994,Bahrain|+973,Bangladesh|+880,Belarus|+375,Belgium|+32,Benin|+229,Bhutan|+975,Bolivia|+591,Bosnia and Herzegovina|+387,Botswana|+267,Brazil|+55,Brunei|+673,Bulgaria|+359,Burkina Faso|+226,Cambodia|+855,Cameroon|+237,Canada|+1,Chile|+56,China|+86,Colombia|+57,Costa Rica|+506,Côte d’Ivoire|+225,Croatia|+385,Cyprus|+357,Czechia|+420,Denmark|+45,DR Congo|+243,Dominican Republic|+1,Ecuador|+593,Egypt|+20,El Salvador|+503,Estonia|+372,Ethiopia|+251,Finland|+358,France|+33,Georgia|+995,Germany|+49,Ghana|+233,Greece|+30,Guatemala|+502,Hong Kong|+852,Hungary|+36,Iceland|+354,India|+91,Indonesia|+62,Iraq|+964,Ireland|+353,Israel|+972,Italy|+39,Jamaica|+1,Japan|+81,Jordan|+962,Kazakhstan|+7,Kenya|+254,Kuwait|+965,Kyrgyzstan|+996,Laos|+856,Latvia|+371,Lebanon|+961,Libya|+218,Lithuania|+370,Luxembourg|+352,Macau|+853,Malaysia|+60,Maldives|+960,Malta|+356,Mauritius|+230,Mexico|+52,Moldova|+373,Monaco|+377,Mongolia|+976,Montenegro|+382,Morocco|+212,Mozambique|+258,Myanmar|+95,Namibia|+264,Nepal|+977,Netherlands|+31,New Zealand|+64,Nigeria|+234,North Macedonia|+389,Norway|+47,Oman|+968,Pakistan|+92,Panama|+507,Paraguay|+595,Peru|+51,Philippines|+63,Poland|+48,Portugal|+351,Qatar|+974,Romania|+40,Russia|+7,Rwanda|+250,Saudi Arabia|+966,Senegal|+221,Serbia|+381,Singapore|+65,Slovakia|+421,Slovenia|+386,South Africa|+27,South Korea|+82,Spain|+34,Sri Lanka|+94,Sweden|+46,Switzerland|+41,Taiwan|+886,Tajikistan|+992,Tanzania|+255,Thailand|+66,Tunisia|+216,Turkey|+90,Uganda|+256,Ukraine|+380,United Arab Emirates|+971,United Kingdom|+44,United States|+1,Uruguay|+598,Uzbekistan|+998,Venezuela|+58,Vietnam|+84,Zambia|+260,Zimbabwe|+263".split(",").map(function(s){return s.split("|")});
+function onlyDigits(el){ el.value = el.value.replace(/\D/g,""); }
+function dialOf(n){ var c = COUNTRIES.filter(function(x){return x[0]===n})[0]; return c ? c[1] : ""; }
+function countryPhoneHtml(){
+  var opts = '<option value="">Select your country</option>' + COUNTRIES.map(function(c){return '<option value="'+esc(c[0])+'"'+(ship.country===c[0]?' selected':'')+'>'+esc(c[0])+'</option>';}).join("");
+  return '<label class="fld">Country<select id="f_country" autocomplete="country-name" onchange="ship.country=this.value;$(\'#dial\').textContent=dialOf(this.value)||\'+\'">'+opts+'</select></label>'+
+  '<label class="fld">Phone number (digits only)<span class="ph"><span class="dial" id="dial">'+(dialOf(ship.country)||"+")+'</span><input id="f_phone" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="tel-national" oninput="onlyDigits(this)" value="'+esc(ship.phone)+'"></span></label>';
+}
+function saveShip(back){
+  ['first','last','street','apt','zip','country','phone'].forEach(function(k){ var el=$('#f_'+k); if(el) ship[k]=el.value.trim(); });
+  ship.dial=dialOf(ship.country); if(back) return openDrawer('cart');
+  var need={first:'first name',last:'surname',street:'street address',zip:'ZIP / postal code',country:'country',phone:'phone number'};
+  var miss=Object.keys(need).filter(function(k){return !ship[k]});
+  if(miss.length){ $('#err').textContent='Please fill in: '+miss.map(function(k){return need[k]}).join(', ')+'.'; return; }
+  if((ship.phone.match(/\d/g)||[]).length<6){ $('#err').textContent='Enter a valid phone number with at least 6 digits.'; return; }
+  openDrawer('pay');
+}
+// ---- MetaMask (ETH) ----
+function metamaskAvailable(){
+  return !!(typeof window !== 'undefined' && window.ethereum && typeof window.ethereum.request === 'function');
+}
+function ethToWeiHex(amountEth){
+  var s = Number(amountEth).toFixed(18), parts = s.split('.');
+  var whole = (parts[0] || '0').replace(/[^0-9]/g, '') || '0';
+  var frac = ((parts[1] || '') + '000000000000000000').slice(0, 18);
+  var wei = BigInt(whole) * BigInt('1000000000000000000') + BigInt(frac);
+  return '0x' + wei.toString(16);
+}
+function metamaskStatus(msg){
+  var el = $('#mm_status');
+  if(el) el.textContent = msg || '';
+}
+async function ensureEthChain(){
+  var cfg = STORE.metamask;
+  var current = await window.ethereum.request({ method: 'eth_chainId' });
+  if(String(current).toLowerCase() === String(cfg.chainId).toLowerCase()) return;
+  try{
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: cfg.chainId }] });
+  }catch(err){
+    if(err && (err.code === 4902 || err.code === -32603)){
+      await window.ethereum.request({
+        method: 'wallet_addEthereumChain',
+        params: [{
+          chainId: cfg.chainId,
+          chainName: cfg.chainName,
+          nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+          rpcUrls: [cfg.rpcUrl],
+          blockExplorerUrls: [cfg.blockExplorer]
+        }]
+      });
+    } else {
+      throw err;
+    }
+  }
+}
+async function payWithMetaMask(){
+  var btn = $('#mm_pay'), errEl = $('#pay_err');
+  if(errEl) errEl.textContent = '';
+  var wallet = String(STORE.coins.ETH.addr || '').trim();
+  if(!/^0x[a-fA-F0-9]{40}$/.test(wallet)){
+    if(errEl) errEl.textContent = 'The store owner must set a valid ETH wallet address in STORE.coins.ETH.addr.';
+    return;
+  }
+  if(!metamaskAvailable()){
+    if(errEl) errEl.textContent = 'MetaMask was not found. Install it from metamask.io and reload this page.';
+    return;
+  }
+  var amountEth = total() / STORE.coins.ETH.rate;
+  if(!(amountEth > 0)){ if(errEl) errEl.textContent = 'Your panier is empty.'; return; }
+  var label = btn ? btn.textContent : 'Pay with MetaMask';
+  try{
+    if(btn){ btn.disabled = true; btn.textContent = 'Connecting to MetaMask…'; }
+    var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    var from = accounts && accounts[0];
+    if(!from) throw new Error('No account was selected in MetaMask.');
+    await ensureEthChain();
+    metamaskStatus('Connected as ' + from + '. Confirm the payment in MetaMask…');
+    if(btn) btn.textContent = 'Confirm in MetaMask…';
+    var hash = await window.ethereum.request({
+      method: 'eth_sendTransaction',
+      params: [{ from: from, to: wallet, value: ethToWeiHex(amountEth) }]
+    });
+    metamaskStatus('Payment sent. Saving your order…');
+    if(btn) btn.textContent = 'Payment sent';
+    finish(hash);
+  }catch(err){
+    if(btn){ btn.disabled = false; btn.textContent = label; }
+    metamaskStatus('');
+    var msg = err && err.message ? err.message : 'Payment was cancelled or failed.';
+    if(err && err.code === 4001) msg = 'You cancelled the payment in MetaMask.';
+    if(errEl) errEl.textContent = msg;
+  }
+}
+function finish(txHash){
+  var btn = $('#pay_btn'), errEl = $('#pay_err');
+  if(errEl) errEl.textContent = '';
+  if(btn){ btn.disabled = true; btn.textContent = 'Placing order…'; }
+  var orderItems = items().map(function(it){ return { productId: it.p.id, qty: it.qty, color: it.color || '', sizeCm: it.sizeCm || null }; });
+  fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: orderItems, coin: coin, shipping: ship, txHash: txHash || '' })
+  }).then(function(r){
+    return r.json().then(function(d){ if(!r.ok) throw new Error(d.error || 'Failed to place order'); return d; });
+  }).then(function(data){
+    orderId = data.orderId;
+    txHashSent = txHash || '';
+    cart = {}; step = "done"; update(); render();
+  }).catch(function(err){
+    if(btn){ btn.disabled = false; btn.textContent = 'I’ve sent the payment'; }
+    var mmBtn = $('#mm_pay'); if(mmBtn){ mmBtn.disabled = false; mmBtn.textContent = 'Pay with MetaMask'; }
+    if(errEl) errEl.textContent = err.message || 'Could not save order. Make sure the server and MongoDB are running.';
+  });
+}
+</script>
+</body>
+</html>
