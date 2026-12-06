@@ -1,7 +1,7 @@
 {
   "functions": {
     "server.js": {
-      "includeFiles": ["images/**", "2.html"]
+      "includeFiles": "images/**"
     }
   },
   "rewrites": [
