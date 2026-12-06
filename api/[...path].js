@@ -1,5 +1,5 @@
 // Vercel serverless entry point: sends every /api/* request to the Express app.
-const app = require('../server');
+const app = require('../lib/app');
 
 module.exports = (req, res) => {
   let url = req.url || '/';
